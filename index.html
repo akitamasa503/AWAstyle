@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWA Style — Challenge with Style.</title>
+<meta name="description" content="Aesthetic × Advanced × Alliance. 挑戦を楽しむスタイル。">
+<link rel="preload" href="assets/videos/hero.mp4" as="video" type="video/mp4">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --ink-1: #f5f5f5;
+    --ink-2: #d0d0d0;
+    --ink-3: #a8a8a8;
+    --ink-4: #707070;
+    --ink-5: #3a3a3a;
+    --purple: #7030A0;
+    --purple-lt: #9F5FC8;
+    --line: #1f1f1f;
+    --logo-font: 'Tw Cen MT', 'URW Gothic', 'Avant Garde', 'Century Gothic', sans-serif;
+    --body-font: 'Lato', 'Helvetica Neue', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: var(--body-font);
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.95;
+    letter-spacing: 0.04em;
+    overflow-x: hidden;
+  }
+  img { display:block; max-width:100%; }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    background: linear-gradient(180deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0) 100%);
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.3s;
+  }
+  nav.scrolled { background: rgba(10,10,10,0.92); backdrop-filter: blur(10px); }
+  nav .brand {
+    font-family: var(--logo-font);
+    font-size: 18px;
+    letter-spacing: 0.4em;
+    color: var(--ink-1);
+    font-weight: 300;
+  }
+  nav .nav-links { display: flex; gap: 30px; }
+  nav .nav-links a {
+    font-family: var(--logo-font);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--ink-3);
+    transition: color 0.3s;
+  }
+  nav .nav-links a:hover { color: var(--ink-1); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    width: 100%; height: 100vh;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero video {
+    position: absolute; top:0; left:0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .hero .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.5) 50%, rgba(10,10,10,0.85) 100%);
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+  }
+  .hero-logo {
+    font-family: var(--logo-font);
+    font-size: clamp(64px, 11vw, 144px);
+    letter-spacing: 0.18em;
+    color: var(--ink-1);
+    line-height: 1;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 1.5s 0.6s forwards ease-out;
+  }
+  .hero-line {
+    width: 0;
+    height: 1.5px;
+    background: var(--purple);
+    margin: 28px auto 22px;
+    animation: lineGrow 1.2s 1.6s forwards ease-out;
+  }
+  .hero-tag {
+    font-family: var(--logo-font);
+    font-size: clamp(13px, 1.4vw, 17px);
+    letter-spacing: 0.35em;
+    color: var(--ink-2);
+    opacity: 0;
+    animation: fadeUp 1.2s 2.0s forwards ease-out;
+  }
+  .hero-jp {
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--ink-4);
+    margin-top: 14px;
+    opacity: 0;
+    animation: fadeUp 1.2s 2.4s forwards ease-out;
+  }
+  .scroll-cue {
+    position: absolute; bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: var(--ink-4);
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    font-family: var(--logo-font);
+    opacity: 0;
+    animation: fadeUp 1.2s 3s forwards ease-out;
+  }
+  .scroll-cue::after {
+    content: ''; display: block;
+    width: 1px; height: 40px;
+    background: var(--ink-4);
+    margin: 12px auto 0;
+    animation: scrollLine 2s infinite ease-in-out;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes lineGrow {
+    from { width: 0; }
+    to { width: clamp(120px, 18vw, 220px); }
+  }
+
+  /* SECTION */
+  section {
+    padding: 140px 8vw;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .section-num {
+    font-family: var(--logo-font);
+    font-size: 11px;
+    letter-spacing: 0.55em;
+    color: var(--ink-5);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--logo-font);
+    font-size: clamp(32px, 4.5vw, 56px);
+    letter-spacing: 0.18em;
+    color: var(--ink-1);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 40px;
+  }
+  .section-title-jp {
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--ink-4);
+    margin-top: -20px;
+    margin-bottom: 36px;
+  }
+  .purple-rule {
+    width: 64px; height: 1.2px;
+    background: var(--purple);
+    margin-bottom: 40px;
+  }
+  .lead {
+    font-size: clamp(17px, 1.6vw, 22px);
+    color: var(--ink-1);
+    font-weight: 300;
+    line-height: 2;
+    letter-spacing: 0.06em;
+    margin-bottom: 32px;
+  }
+  .body p { margin-bottom: 18px; color: var(--ink-2); }
+
+  /* SECTION WITH IMAGE — alternating */
+  .section-image {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .section-image.reverse { grid-template-columns: 1fr 1fr; }
+  .section-image.reverse .text-col { order: 2; }
+  .section-image.reverse .image-col { order: 1; }
+  .image-col {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .image-col img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transform: scale(1.0);
+    transition: transform 8s ease-out;
+  }
+  .image-col.in-view img {
+    transform: scale(1.08);
+  }
+  .image-col::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.3) 100%);
+    pointer-events: none;
+  }
+
+  /* THREE VALUES */
+  .values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+  }
+  .value {
+    padding-top: 32px;
+    border-top: 0.5px solid var(--ink-5);
+  }
+  .value-name {
+    font-family: var(--logo-font);
+    font-size: 26px;
+    letter-spacing: 0.22em;
+    color: var(--ink-1);
+    font-weight: 300;
+    margin-bottom: 6px;
+  }
+  .value-jp {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--ink-4);
+    margin-bottom: 24px;
+  }
+  .value p { font-size: 14px; color: var(--ink-3); line-height: 2; }
+
+  /* PILLS */
+  .pills { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+  .pill {
+    padding: 10px 22px;
+    border: 0.5px solid var(--ink-5);
+    border-radius: 100px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--ink-2);
+    background: #181818;
+  }
+
+  /* CALLOUT (purple bar) */
+  .callout {
+    border-left: 1.5px solid var(--purple);
+    padding: 8px 0 8px 20px;
+    margin: 32px 0;
+  }
+  .callout p { color: var(--ink-1); font-size: 16px; margin-bottom: 8px; letter-spacing: 0.05em; }
+
+  /* STORIES */
+  .stories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px 60px;
+  }
+  .story {
+    position: relative;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: transform 0.4s ease;
+  }
+  .story:hover { transform: translateY(-4px); }
+  .story-img {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transition: transform 6s ease-out;
+  }
+  .story:hover .story-img { transform: scale(1.06); }
+  .story-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,10,10,0.2) 0%, rgba(10,10,10,0.55) 50%, rgba(10,10,10,0.92) 100%);
+  }
+  .story-meta {
+    position: absolute; bottom: 24px; left: 24px; right: 24px;
+    z-index: 2;
+  }
+  .story-num {
+    font-family: var(--logo-font);
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .story-title {
+    font-family: var(--logo-font);
+    font-size: 22px;
+    letter-spacing: 0.2em;
+    color: var(--ink-1);
+    margin-bottom: 8px;
+  }
+  .story-pull {
+    font-size: 12px;
+    color: var(--ink-2);
+    letter-spacing: 0.06em;
+  }
+
+  /* PRODUCTS */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 20px;
+  }
+  .product {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .product img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 6s ease-out;
+  }
+  .product:hover img { transform: scale(1.06); }
+  .product .label {
+    position: absolute; bottom: 24px; left: 28px; z-index: 2;
+  }
+  .product .label::before {
+    content: ''; position: absolute;
+    inset: -200px -28px -24px -28px;
+    background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.85) 100%);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .product .pname {
+    font-family: var(--logo-font);
+    font-size: 18px;
+    letter-spacing: 0.22em;
+    color: var(--ink-1);
+  }
+  .product .pnum {
+    font-family: var(--logo-font);
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+
+  /* DESIGN */
+  .swatches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 50px;
+  }
+  .swatch { padding: 36px 30px; border: 0.5px solid var(--ink-5); }
+  .sw-color { width: 80px; height: 80px; margin-bottom: 28px; }
+  .sw-name {
+    font-family: var(--logo-font);
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    color: var(--ink-1);
+    margin-bottom: 6px;
+  }
+  .sw-hex {
+    font-family: 'SF Mono', Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--ink-4);
+  }
+
+  /* CLOSING */
+  .closing-section {
+    position: relative;
+    text-align: center;
+    padding: 180px 8vw;
+    overflow: hidden;
+  }
+  .closing-bg {
+    position: absolute; inset: 0;
+    background-image: url('assets/stories/closing_w.png');
+    background-size: cover; background-position: center;
+    z-index: 0;
+    transform: scale(1.0);
+    transition: transform 30s linear;
+  }
+  .closing-bg.live { transform: scale(1.15); }
+  .closing-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.9) 80%);
+    z-index: 1;
+  }
+  .closing-section > * { position: relative; z-index: 2; }
+  .closing-section .lead { color: var(--ink-1); font-size: clamp(22px, 2.6vw, 36px); margin: 16px 0; }
+  .closing-section .signature {
+    margin-top: 50px;
+    font-family: var(--logo-font);
+    font-size: 22px;
+    letter-spacing: 0.4em;
+    color: var(--ink-1);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 60px 8vw 40px;
+    text-align: center;
+    border-top: 0.5px solid var(--ink-5);
+  }
+  footer .brand {
+    font-family: var(--logo-font);
+    font-size: 22px;
+    letter-spacing: 0.32em;
+    color: var(--ink-2);
+  }
+  footer .pl {
+    width: 80px; height: 0.5px;
+    background: var(--purple);
+    margin: 14px auto;
+  }
+  footer .tag {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--ink-4);
+  }
+  footer .copyright {
+    margin-top: 40px;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--ink-5);
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+  }
+  .fade-in.in-view {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* HAMBURGER MENU */
+  .menu-toggle {
+    display: none;
+    background: none; border: none;
+    width: 40px; height: 40px;
+    cursor: pointer; padding: 8px;
+    position: relative; z-index: 110;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 22px; height: 1px;
+    background: var(--ink-1);
+    margin: 5px auto;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .menu-toggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed; inset: 0;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(20px);
+    z-index: 99;
+    display: none; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .mobile-menu.open { display: flex; opacity: 1; }
+  .mobile-menu .mobile-links {
+    display: flex; flex-direction: column;
+    gap: 28px; text-align: center;
+  }
+  .mobile-menu .mobile-links a {
+    font-family: var(--logo-font);
+    font-size: 18px;
+    letter-spacing: 0.35em;
+    color: var(--ink-2);
+    transition: color 0.2s;
+  }
+  .mobile-menu .mobile-links a:hover { color: var(--ink-1); }
+
+  /* TABLET (1100px and below) */
+  @media (max-width: 1100px) {
+    section { padding: 110px 7vw; }
+    .section-image { gap: 50px; }
+    .stories, .products { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .values { grid-template-columns: 1fr 1fr; gap: 36px; }
+    nav { padding: 18px 28px; }
+    .story-modal-body { padding: 36px 40px; }
+  }
+
+  /* MOBILE (768px and below) */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    nav .brand { font-size: 15px; letter-spacing: 0.35em; }
+    nav .nav-links { display: none; }
+    .menu-toggle { display: block; }
+
+    section { padding: 80px 6vw; }
+    .section-num { font-size: 10px; letter-spacing: 0.45em; }
+    .section-title { font-size: clamp(26px, 8vw, 38px); letter-spacing: 0.16em; margin-bottom: 20px; }
+    .purple-rule { margin-bottom: 28px; }
+    .lead { font-size: clamp(15px, 4.5vw, 18px); }
+    .body p, footer .tag { font-size: 14px; }
+
+    .section-image, .section-image.reverse { grid-template-columns: 1fr; gap: 32px; }
+    .section-image.reverse .text-col { order: 1; }
+    .section-image.reverse .image-col { order: 2; }
+    .image-col { aspect-ratio: 4/3; }
+
+    .values, .swatches { grid-template-columns: 1fr; gap: 24px; }
+    .stories { grid-template-columns: 1fr; gap: 24px; }
+    .products { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .product .pname { font-size: 14px; letter-spacing: 0.2em; }
+    .product .pnum { font-size: 8px; }
+    .product .label { left: 16px; bottom: 16px; }
+
+    .hero-content { padding: 0 16px; }
+    .hero-logo { letter-spacing: 0.14em; }
+    .hero-tag { letter-spacing: 0.25em; padding: 0 10px; }
+    .hero-jp { letter-spacing: 0.35em; font-size: 9px; padding: 0 10px; }
+    .scroll-cue { bottom: 24px; font-size: 8px; letter-spacing: 0.4em; }
+    .scroll-cue::after { height: 28px; }
+
+    .closing-section { padding: 110px 6vw; }
+    .closing-section .signature { font-size: 18px; letter-spacing: 0.35em; }
+
+    footer { padding: 50px 6vw 30px; }
+
+    /* Story modal mobile */
+    .story-modal { padding: 0; }
+    .story-modal-inner { max-height: 100vh; max-width: 100%; border: none; }
+    .story-modal-body { padding: 28px 22px 50px; }
+    .story-modal-title { font-size: 22px; letter-spacing: 0.18em; margin-bottom: 20px; }
+    .story-modal-body p { font-size: 13.5px; line-height: 2.0; }
+    .story-modal-body .pull { font-size: 14.5px; padding-left: 16px; margin: 18px 0; }
+    .story-modal-close { top: 12px; right: 12px; width: 36px; height: 36px; font-size: 13px; }
+    .story.clickable::before { opacity: 1; top: 14px; right: 14px; font-size: 9px; padding: 4px 10px; }
+
+    /* nav links hidden on mobile, hamburger visible */
+  }
+
+  /* SMALL (480px and below) */
+  @media (max-width: 480px) {
+    .stories, .products { grid-template-columns: 1fr; }
+    .section-image { gap: 24px; }
+  }
+
+  /* STORY MODAL */
+  .story-modal {
+    position: fixed; inset: 0;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(20px);
+    z-index: 200;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s ease;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 20px;
+  }
+  .story-modal.open { opacity: 1; pointer-events: auto; }
+  .story-modal-inner {
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #0e0e0e;
+    border: 0.5px solid var(--ink-5);
+    padding: 0;
+    transform: translateY(30px) scale(0.98);
+    transition: transform 0.5s ease;
+  }
+  .story-modal.open .story-modal-inner { transform: translateY(0) scale(1); }
+  .story-modal-hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/8;
+    overflow: hidden;
+  }
+  .story-modal-hero img { width:100%; height:100%; object-fit: cover; }
+  .story-modal-hero::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(14,14,14,0) 50%, rgba(14,14,14,1) 100%);
+  }
+  .story-modal-body {
+    padding: 40px 60px 60px;
+  }
+  .story-modal-num {
+    font-family: var(--logo-font);
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    color: var(--ink-4);
+    margin-bottom: 8px;
+  }
+  .story-modal-title {
+    font-family: var(--logo-font);
+    font-size: clamp(28px, 3.5vw, 40px);
+    letter-spacing: 0.22em;
+    color: var(--ink-1);
+    font-weight: 300;
+    margin-bottom: 30px;
+  }
+  .story-modal-body p {
+    font-size: 14.5px;
+    line-height: 2.1;
+    color: var(--ink-2);
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+  }
+  .story-modal-body .pull {
+    border-left: 1.5px solid var(--purple);
+    padding: 8px 0 8px 22px;
+    margin: 22px 0;
+    color: var(--ink-1);
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    line-height: 1.9;
+  }
+  .story-modal-close {
+    position: fixed; top: 30px; right: 30px;
+    width: 44px; height: 44px;
+    background: rgba(14,14,14,0.8);
+    border: 0.5px solid var(--ink-5);
+    color: var(--ink-2);
+    font-family: var(--logo-font);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    z-index: 210;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, color 0.2s;
+  }
+  .story-modal-close:hover { background: var(--purple); color: var(--ink-1); }
+  .story.clickable { cursor: pointer; }
+  .story.clickable::before {
+    content: 'READ →';
+    position: absolute;
+    top: 24px; right: 24px;
+    z-index: 3;
+    font-family: var(--logo-font);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--ink-3);
+    background: rgba(10,10,10,0.5);
+    padding: 6px 12px;
+    border: 0.5px solid var(--ink-5);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .story.clickable:hover::before { opacity: 1; }
+
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="brand">AWA</div>
+  <div class="nav-links">
+    <a href="#why">WHY</a>
+    <a href="#values">VALUES</a>
+    <a href="#stories">STORIES</a>
+    <a href="#products">PRODUCTS</a>
+    <a href="movie.html">MOVIE</a>
+  </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-links">
+    <a href="#why" data-mm>WHY</a>
+    <a href="#values" data-mm>VALUES</a>
+    <a href="#stories" data-mm>STORIES</a>
+    <a href="#products" data-mm>PRODUCTS</a>
+    <a href="movie.html" data-mm>MOVIE</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;max-width:none;">
+  <video autoplay muted loop playsinline poster="assets/images/hero_poster.jpg">
+    <source src="assets/videos/hero.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <div class="hero-logo">AWA</div>
+    <div class="hero-line"></div>
+    <div class="hero-tag">Aesthetic &nbsp; × &nbsp; Advanced &nbsp; × &nbsp; Alliance</div>
+    <div class="hero-jp">挑 戦 を 楽 し む ス タ イ ル</div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<!-- 01 WHY -->
+<section id="why">
+  <div class="section-image">
+    <div class="text-col fade-in">
+      <div class="section-num">01</div>
+      <h2 class="section-title">WHY</h2>
+      <div class="purple-rule"></div>
+      <p class="lead">変化の激しい時代。<br>正解は見えにくくなり、挑戦には不安が伴う。</p>
+      <div class="body">
+        <p>それでも前を向く人がいる。現状維持ではなく、より良い未来を選ぶ人がいる。仲間を支えながら、新しい価値を生み出そうとする人がいる。</p>
+        <p>AWAは、そんな人たちに向けた小さなシグナルとして生まれた。</p>
+        <p>誇りを持って進むために。勇気を持って挑戦するために。その挑戦を少しだけ楽しくするために。</p>
+      </div>
+    </div>
+    <div class="image-col fade-in"><img src="assets/images/03.png" alt="WHY"></div>
+  </div>
+</section>
+
+<!-- 02 WHAT IS AWA -->
+<section id="what">
+  <div class="section-image reverse">
+    <div class="text-col fade-in">
+      <div class="section-num">02</div>
+      <h2 class="section-title">WHAT IS AWA</h2>
+      <div class="purple-rule"></div>
+      <div class="body">
+        <p>AWAは会社ではない。プロジェクトでもない。コミュニティでもない。</p>
+        <p class="lead" style="margin:24px 0;">AWAはひとつの姿勢である。</p>
+        <p>本質を考える。前へ進む。仲間と進む。<br>そんな人たちを、静かに応援する存在である。</p>
+      </div>
+    </div>
+    <div class="image-col fade-in"><img src="assets/images/11.png" alt="WHAT IS AWA"></div>
+  </div>
+</section>
+
+<!-- 03 THREE VALUES -->
+<section id="values">
+  <div class="fade-in">
+    <div class="section-num">03</div>
+    <h2 class="section-title">THREE VALUES</h2>
+    <div class="purple-rule"></div>
+  </div>
+  <div class="values">
+    <div class="value fade-in">
+      <div class="value-name">Aesthetic</div>
+      <div class="value-jp">美意識</div>
+      <p>本質を見極める。<br>余計なものを削ぎ落とし、より良い形を探し続ける。</p>
+    </div>
+    <div class="value fade-in">
+      <div class="value-name">Advanced</div>
+      <div class="value-jp">進化</div>
+      <p>昨日より少し前へ。<br>変化を恐れず、挑戦を続ける。</p>
+    </div>
+    <div class="value fade-in">
+      <div class="value-name">Alliance</div>
+      <div class="value-jp">結束</div>
+      <p>一人では辿り着けない場所へ。<br>仲間と共に進む。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03+1 CURIOSITY -->
+<section id="curiosity">
+  <div class="section-image">
+    <div class="text-col fade-in">
+      <div class="section-num">03 + 1</div>
+      <h2 class="section-title">CURIOSITY</h2>
+      <div class="purple-rule"></div>
+      <p class="lead">好奇心。</p>
+      <div class="body">
+        <p>AWAには、もうひとつ大切にしているものがある。<br>「面白そうだ。」「やってみたい。」「もっと知りたい。」</p>
+        <p>新しい挑戦は、勇気から始まるとは限らない。好奇心から始まることもある。</p>
+        <p>Aestheticを磨くのも、Advancedを目指すのも、Allianceを築くのも、その最初の一歩は好奇心である。</p>
+        <p>私たちは、答えを持つ人よりも、問いを持ち続ける人を尊敬する。</p>
+      </div>
+      <div class="callout" style="margin-top:36px;">
+        <p style="font-family:var(--logo-font);letter-spacing:0.2em;">Curiosity creates Challenge.</p>
+        <p style="font-family:var(--logo-font);letter-spacing:0.2em;">Challenge creates Growth.</p>
+        <p style="font-family:var(--logo-font);letter-spacing:0.2em;">Growth creates Future.</p>
+      </div>
+    </div>
+    <div class="image-col fade-in"><img src="assets/stories/curiosity_w.png" alt="CURIOSITY"></div>
+  </div>
+</section>
+
+<!-- 04 PEOPLE WE ADMIRE -->
+<section id="people">
+  <div class="section-image reverse">
+    <div class="text-col fade-in">
+      <div class="section-num">04</div>
+      <h2 class="section-title">THE PEOPLE WE ADMIRE</h2>
+      <div class="purple-rule"></div>
+      <div class="body">
+        <p>AWAが応援したいのは、派手な成功者ではない。</p>
+        <p>新しい挑戦を始めた人。変革を前向きに進めた人。仲間を支え続けた人。失敗しても立ち上がった人。学び続ける人。そして、好奇心を失わない人。</p>
+        <p class="lead" style="margin:24px 0;">「面白そうだ。」<br>「やってみたい。」<br>「もっと知りたい。」</p>
+        <p>挑戦する人。学び続ける人。好奇心を持ち続ける人。<br>それがAWAが応援したい人たちである。</p>
+      </div>
+    </div>
+    <div class="image-col fade-in"><img src="assets/images/10.png" alt="PEOPLE"></div>
+  </div>
+</section>
+
+<!-- 05 GIFT -->
+<section id="gift">
+  <div class="section-image">
+    <div class="text-col fade-in">
+      <div class="section-num">05</div>
+      <h2 class="section-title">THE GIFT</h2>
+      <div class="purple-rule"></div>
+      <div class="body">
+        <p>AWAは売るためだけに存在しない。</p>
+        <p class="lead" style="margin:24px 0;">感謝を伝えるため。<br>応援するため。<br>挑戦を祝うため。<br>仲間に敬意を示すため。</p>
+        <p>私たちは、「贈る」という行為を大切にする。</p>
+      </div>
+    </div>
+    <div class="image-col fade-in"><img src="assets/products/01.png" alt="GIFT"></div>
+  </div>
+</section>
+
+<!-- 06 STORIES -->
+<section id="stories">
+  <div class="fade-in">
+    <div class="section-num">06</div>
+    <h2 class="section-title">STORIES</h2>
+    <div class="purple-rule"></div>
+    <p class="lead" style="max-width:700px;margin-bottom:60px;">挑戦する姿勢は、言葉より先に伝わる。</p>
+  </div>
+  <div class="stories">
+    <div class="story fade-in clickable" data-story="001">
+      <div class="story-img" style="background-image:url('assets/stories/01.png')"></div>
+      <div class="story-overlay"></div>
+      <div class="story-meta">
+        <div class="story-num">STORY 001</div>
+        <div class="story-title">The Builder</div>
+        <div class="story-pull">「状況を理解し、やるべきことを整理し、実行しただけです。」</div>
+      </div>
+    </div>
+    <div class="story fade-in clickable" data-story="002">
+      <div class="story-img" style="background-image:url('assets/stories/02.png')"></div>
+      <div class="story-overlay"></div>
+      <div class="story-meta">
+        <div class="story-num">STORY 002</div>
+        <div class="story-title">The Smile</div>
+        <div class="story-pull">「また来てください。」</div>
+      </div>
+    </div>
+    <div class="story fade-in clickable" data-story="003">
+      <div class="story-img" style="background-image:url('assets/stories/03.png')"></div>
+      <div class="story-overlay"></div>
+      <div class="story-meta">
+        <div class="story-num">STORY 003</div>
+        <div class="story-title">Beyond My Role</div>
+        <div class="story-pull">時には役割を超えてみる。その小さな一歩が、チームを前へ進める。</div>
+      </div>
+    </div>
+    <div class="story fade-in clickable" data-story="004">
+      <div class="story-img" style="background-image:url('assets/stories/04.png')"></div>
+      <div class="story-overlay"></div>
+      <div class="story-meta">
+        <div class="story-num">STORY 004</div>
+        <div class="story-title">The First Leader</div>
+        <div class="story-pull">挑戦とは、成功することではない。成長することである。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 PRODUCTS -->
+<section id="products">
+  <div class="fade-in">
+    <div class="section-num">07</div>
+    <h2 class="section-title">PRODUCTS</h2>
+    <div class="purple-rule"></div>
+    <p class="lead" style="max-width:600px;">プロダクトは目的ではない。価値観を運ぶ器である。</p>
+  </div>
+  <div class="products" style="margin-top:60px;">
+    <div class="product fade-in"><img src="assets/products/04.png" alt="TUMBLER"><div class="label"><div class="pnum">PRODUCT 01</div><div class="pname">TUMBLER</div></div></div>
+    <div class="product fade-in"><img src="assets/products/08.png" alt="NOTEBOOK"><div class="label"><div class="pnum">PRODUCT 02</div><div class="pname">NOTEBOOK</div></div></div>
+    <div class="product fade-in"><img src="assets/products/09.png" alt="CHARGER SET"><div class="label"><div class="pnum">PRODUCT 03</div><div class="pname">CHARGER SET</div></div></div>
+    <div class="product fade-in"><img src="assets/products/07.png" alt="EARBUDS"><div class="label"><div class="pnum">PRODUCT 04</div><div class="pname">EARBUDS</div></div></div>
+    <div class="product fade-in"><img src="assets/products/10.png" alt="CARD CASE"><div class="label"><div class="pnum">PRODUCT 05</div><div class="pname">CARD CASE</div></div></div>
+    <div class="product fade-in"><img src="assets/products/03.png" alt="ID HOLDER"><div class="label"><div class="pnum">PRODUCT 06</div><div class="pname">ID HOLDER</div></div></div>
+    <div class="product fade-in"><img src="assets/products/06.png" alt="TRAVEL POUCH"><div class="label"><div class="pnum">PRODUCT 07</div><div class="pname">TRAVEL POUCH</div></div></div>
+    <div class="product fade-in"><img src="assets/products/02.png" alt="UMBRELLA"><div class="label"><div class="pnum">PRODUCT 08</div><div class="pname">UMBRELLA</div></div></div>
+    <div class="product fade-in"><img src="assets/products/05.png" alt="GOLF SET"><div class="label"><div class="pnum">PRODUCT 09</div><div class="pname">GOLF SET</div></div></div>
+    <div class="product fade-in"><img src="assets/products/01.png" alt="CHAMPAGNE"><div class="label"><div class="pnum">PRODUCT 10</div><div class="pname">CHAMPAGNE</div></div></div>
+  </div>
+</section>
+
+<!-- 08 DESIGN -->
+<section id="design" style="text-align:center; max-width:900px;">
+  <div class="fade-in">
+    <div class="section-num">08</div>
+    <h2 class="section-title">DESIGN</h2>
+    <div class="purple-rule" style="margin:0 auto 40px;"></div>
+    <p style="font-size:18px;color:var(--ink-2);letter-spacing:0.06em;line-height:2.2;">シンプルであること。誠実であること。長く使えること。</p>
+    <p class="lead" style="font-size:clamp(24px,3vw,38px);color:var(--ink-1);font-weight:200;letter-spacing:0.08em;margin:40px 0;">美しさは静かである。</p>
+  </div>
+</section>
+
+<!-- 09 MEASURE -->
+<section id="measure">
+  <div class="section-image reverse">
+    <div class="text-col fade-in">
+      <div class="section-num">09</div>
+      <h2 class="section-title">MEASURE</h2>
+      <div class="purple-rule"></div>
+      <div class="body">
+        <p>AWAの成功は売上ではない。知名度でもない。フォロワー数でもない。</p>
+        <p class="lead" style="margin:24px 0;">誰かが自分のお金でそれを買い、<br>別の誰かにプレゼントする。</p>
+        <p>その連鎖が生まれること。</p>
+      </div>
+    </div>
+    <div class="image-col fade-in"><img src="assets/images/08.png" alt="MEASURE"></div>
+  </div>
+</section>
+
+<!-- 10 CLOSING -->
+<section class="closing-section" id="closing">
+  <div class="closing-bg" id="closingBg"></div>
+  <div class="closing-overlay"></div>
+  <div class="section-num">10</div>
+  <h2 class="section-title" style="margin:30px 0;">CLOSING</h2>
+  <div class="purple-rule" style="margin:0 auto 40px;"></div>
+  <p class="body" style="max-width:600px;margin:0 auto;color:var(--ink-2);">世の中を変えるのは、大きな権力だけではない。</p>
+  <p class="lead">一人の挑戦。<br>一つの行動。<br>一つの出会い。</p>
+  <p class="body" style="max-width:600px;margin:0 auto;color:var(--ink-2);">その積み重ねが未来をつくる。<br>挑戦する人が少しだけ誇らしくなれる世界を目指す。</p>
+  <div class="signature">AWA</div>
+</section>
+
+<footer>
+  <div class="brand">AWA</div>
+  <div class="pl"></div>
+  <div class="tag">Aesthetic &nbsp; × &nbsp; Advanced &nbsp; × &nbsp; Alliance</div>
+  <div class="copyright">© 2026 AWA &nbsp; / &nbsp; All Rights Reserved</div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Intersection observer for fade-in
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
+
+  document.querySelectorAll('.fade-in, .image-col').forEach(el => io.observe(el));
+
+  // Closing section subtle Ken Burns trigger
+  const closingObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.getElementById('closingBg').classList.add('live');
+      }
+    });
+  }, { threshold: 0.3 });
+  closingObs.observe(document.getElementById('closing'));
+</script>
+
+<!-- STORY MODAL -->
+<div class="story-modal" id="storyModal">
+  <button class="story-modal-close" id="modalClose">✕</button>
+  <div class="story-modal-inner" id="modalInner"></div>
+</div>
+
+<script>
+  // Story content data
+  const stories = {
+    "001": {
+      title: "The Builder",
+      img: "assets/stories/01.png",
+      paras: [
+        ["p", "大規模プロジェクトは混乱していた。"],
+        ["p", "数百人規模の体制。増え続ける会議。見えない全体像。遅延するスケジュール。"],
+        ["p", "声が掛かった。彼は状況を理解しようとした。プログラムを作った。状態を可視化した。部下を巻き込んだ。関係者との対話を増やした。"],
+        ["p", "少しずつ、しかし確実に。プロジェクトは前へ進み始めた。"],
+        ["p", "周囲は彼をスーパーマンと呼んだ。しかし彼は違うと言う。"],
+        ["pull", "「状況を理解し、やるべきことを整理し、実行しただけです。」"],
+        ["p", "ある日。部下が気付いた。彼の黒い名刺入れ。小さな刻印。しばらくして、部下も同じものを使うようになった。"],
+        ["pull", "挑戦する姿勢は、言葉より先に伝わる。"]
+      ]
+    },
+    "002": {
+      title: "The Smile",
+      img: "assets/stories/02.png",
+      paras: [
+        ["p", "突然、別の会社を支援することになった。期間は3週間。状況は混乱していた。"],
+        ["p", "大量の手作業。不明確な役割。終わりの見えないタスク。"],
+        ["p", "その中で、彼だけは笑顔だった。"],
+        ["p", "話を聞く。質問する。整理する。繋げる。すると少しずつ、やるべきことが見え始めた。"],
+        ["p", "気付けば、誰かに言われたからではなく、みんなが主体的に動いていた。"],
+        ["p", "無事に終わった最終日。現地の担当者が言った。"],
+        ["pull", "「また来てください。」"],
+        ["p", "こんな緊急事態は、もう起きない方がいい。それでも、また一緒に働きたいと思える人がいる。"]
+      ]
+    },
+    "003": {
+      title: "Beyond My Role",
+      img: "assets/stories/03.png",
+      paras: [
+        ["p", "緊急プロジェクトだった。集められたメンバーは、それぞれ異なる専門性を持っていた。"],
+        ["p", "私はマーケティング担当だった。課題は次々に現れる。やるべきことは山ほどある。"],
+        ["p", "そんな中、数人が使っているITツールが目に入った。本来は担当外だった。専門でもなかった。"],
+        ["p", "でも、「自分にも使えるかもしれない。」そう思った。試してみた。考えてみた。工夫してみた。"],
+        ["p", "すると、チームに役立つ使い方が見えてきた。仲間が使い始めた。会話が増えた。作業が進んだ。"],
+        ["p", "嬉しかったのは、ツールが評価されたことではない。仲間の笑顔だった。"],
+        ["pull", "時には役割を超えてみる。その小さな一歩が、チームを前へ進めることがある。"]
+      ]
+    },
+    "004": {
+      title: "The First Leader",
+      img: "assets/stories/04.png",
+      paras: [
+        ["p", "突然だった。10人のプロジェクトのリーダーに任命された。"],
+        ["p", "準備期間はなかった。経験もなかった。何をすればいいのかすら分からなかった。"],
+        ["p", "毎日新しい問題が現れた。外部からは厳しい指摘が飛んでくる。会議は続く。課題は増える。"],
+        ["p", "頼りになると思っていたコンサルタントも、必ずしも答えを持っているわけではなかった。"],
+        ["p", "不思議だった。周囲は落ち着いて見えるのに、自分だけが危機感を抱えているように感じた。"],
+        ["p", "そんな時、上司はいつも冷静だった。"],
+        ["pull", "「大丈夫。」「順番にやればいい。」"],
+        ["p", "自分にとっては大きな悩みでも、上司にとっては乗り越えてきた道だった。"],
+        ["p", "私は考え方を変えた。全部を解決しようとしない。一つずつ進めよう。"],
+        ["p", "課題を書き出した。整理した。優先順位を付けた。仲間に相談した。一つずつ片付けた。"],
+        ["p", "すると少しずつ、光が見え始めた。プロジェクトは前へ進み、チームはまとまり、気付けば終わりの日を迎えていた。"],
+        ["p", "打ち上げの席。シャンパンの泡が静かに上がっていく。その時ふと思った。"],
+        ["p", "「あれ？私、少し成長できたかもしれない。」"],
+        ["pull", "挑戦とは、成功することではない。成長することである。"]
+      ]
+    }
+  };
+
+  const modal = document.getElementById('storyModal');
+  const inner = document.getElementById('modalInner');
+  const closeBtn = document.getElementById('modalClose');
+
+  function openStory(key) {
+    const s = stories[key];
+    if (!s) return;
+    let body = '';
+    s.paras.forEach(([t, txt]) => {
+      if (t === 'pull') body += `<div class="pull">${txt}</div>`;
+      else body += `<p>${txt}</p>`;
+    });
+    inner.innerHTML = `
+      <div class="story-modal-hero"><img src="${s.img}" alt=""></div>
+      <div class="story-modal-body">
+        <div class="story-modal-num">STORY  ${key}</div>
+        <div class="story-modal-title">${s.title}</div>
+        ${body}
+      </div>
+    `;
+    modal.classList.add('open');
+    inner.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeStory() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.story.clickable').forEach(el => {
+    el.addEventListener('click', () => openStory(el.dataset.story));
+  });
+  closeBtn.addEventListener('click', closeStory);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeStory(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeStory(); });
+
+  // Mobile menu toggle
+  const mt = document.getElementById('menuToggle');
+  const mm = document.getElementById('mobileMenu');
+  mt.addEventListener('click', () => {
+    mt.classList.toggle('open');
+    mm.classList.toggle('open');
+    document.body.style.overflow = mm.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('[data-mm]').forEach(a => {
+    a.addEventListener('click', () => {
+      mt.classList.remove('open');
+      mm.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+
+</body>
+</html>
